@@ -3,7 +3,7 @@
 It creates the virtual environment, installs the packages, asks for your name and prices (they go into
 the message texts), an optional 2GIS key, and writes config.yaml and .env.
 
-Flags: --reset (ask again)  --no-install  --no-menu  --lang ru|en
+Flags: --reset (ask again)  --no-install  --no-menu  --menu (text menu instead of window)  --lang ru|en
 """
 from __future__ import annotations
 
@@ -129,7 +129,9 @@ def main(argv: list[str]) -> int:
         return 0
     lang = "ru" if L is T["ru"] else "en"
     py = str(VENV_PY) if VENV_PY.exists() else sys.executable
-    return subprocess.call([py, str(ROOT / "menu.py"), "--lang", lang])
+    has_tk = subprocess.call([py, "-c", "import tkinter"], stderr=subprocess.DEVNULL) == 0
+    ui = "gui.py" if has_tk and "--menu" not in argv else "menu.py"
+    return subprocess.call([py, str(ROOT / ui), "--lang", lang])
 
 
 if __name__ == "__main__":
