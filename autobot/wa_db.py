@@ -1,6 +1,6 @@
 """Anti-duplicate ledger for outbound WhatsApp (and later Telegram) first messages.
 
-One sqlite file (data dir, i.e. D: when mounted). Rule: a person/company is written to ONCE, ever.
+One sqlite file (data dir). Rule: a person/company is written to ONCE, ever.
 Every identity is stored as a normalised key (phone:XXXXXXXXXX, name:..., tg:..., site:...) and `claim()`
 refuses a row if ANY of its keys is already known, whatever the source (CRM, drafts, WhatsApp, Telegram).
 

@@ -61,11 +61,11 @@ harvest  ->  audit  ->  draft  ->  (слово владельца)  ->  promote 
 
 ## Данные
 
-`D:\LEAD_HUNTER_DATA`, если диск D: подключён, иначе `leads\auto\` в проекте (команда `status`
+`leads\auto\` в проекте (команда `status`
 показывает, где сейчас). Переопределить: переменная окружения `LEAD_DATA_DIR`.
 Внутри: `harvest\`, `audits.jsonl`, `queue\` (черновики и журнал `drafted.jsonl`), `optout.txt`.
 
 ## Тесты
 
 `python -m unittest tests.test_autopilot` (21 проверка вместе с `tests.test_crm_dedup`; локальный
-HTTP-сервер для аудита, настоящие данные и D: не трогаются).
+HTTP-сервер для аудита, настоящие данные не трогаются).

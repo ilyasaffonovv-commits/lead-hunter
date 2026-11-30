@@ -26,7 +26,7 @@ OUTBOUND WHATSAPP (autosend; dry-run unless config + --live + the owner's «го
   python run.py wa status              # counts, limits, halt state
   python run.py wa run [--live]        # dry-run plan; --live sends (needs wa_outbound.enabled+live_sending)
   python run.py wa check               # look for replies in chats of those we wrote to
-  python run.py wa login               # open WhatsApp Web once and scan the QR (profile saved on D:)
+  python run.py wa login               # open WhatsApp Web once and scan the QR (profile saved in the data dir)
   python run.py wa resume              # lift the HALT after you looked at what went wrong
 """
 from __future__ import annotations
@@ -325,7 +325,7 @@ def cmd_wa(args):
                 print("watchdog: nothing expected now")
             elif db.sent_today(now) == 0:
                 msg = "⚠️ WhatsApp-рассылка: к " + f"{now:%H:%M}" + " ничего не отправлено, хотя очередь есть. " + (
-                    "Причина: остановлено, " + db.get_state("halted") if db.get_state("halted") else "Смотри wa_daily.log на диске D")
+                    "Причина: остановлено, " + db.get_state("halted") if db.get_state("halted") else "Смотри wa_daily.log в папке данных")
                 print(msg)
                 notify(msg)
             else:

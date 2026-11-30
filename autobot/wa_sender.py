@@ -125,7 +125,7 @@ def pause_seconds(st: dict, rng: random.Random) -> int:
     return rng.randint(int(st["pause_min_seconds"]), int(st["pause_max_seconds"]))
 
 
-# ---------------------------------------------------------------- notifications (Jarvis bot, token read at run time)
+# ---------------------------------------------------------------- notifications (optional Telegram ping, token read at run time)
 def make_notifier(st: dict, root: Path):
     if not st["notify_telegram"]:
         return lambda text: False

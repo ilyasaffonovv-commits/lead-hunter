@@ -25,7 +25,7 @@ CRM_PRE_STATES = ("READY_TO_CONTACT", "QUALIFIED", "RESEARCHED")
 
 
 def _ledgers() -> list[Path]:
-    """drafted.jsonl may live on D: (new) or in the project (written while D: was unplugged): read both."""
+    """drafted.jsonl may live in the data dir or in the project: read both."""
     out = []
     for base in (data_dir(), FALLBACK):
         p = base / "queue" / "drafted.jsonl"
