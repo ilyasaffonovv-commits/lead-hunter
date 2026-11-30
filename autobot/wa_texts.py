@@ -7,6 +7,8 @@ same text and the analysis can compare variants fairly.
 """
 from __future__ import annotations
 
+from .profile import filled
+
 import re
 from urllib.parse import urlparse
 
@@ -86,6 +88,7 @@ def _variants(sit: str, name: str, host: str, fact: str) -> list[str]:
     ]
 
 
+@filled
 def make_text(*, seed: int, company: str, site_status: str, website: str = "", problems: list[str] | None = None
               ) -> tuple[str, str]:
     """Returns (variant_id, text). variant_id looks like 'none/B'. Raises ValueError when nothing passes lint."""

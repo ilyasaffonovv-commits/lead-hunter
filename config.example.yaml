@@ -91,3 +91,9 @@ auto_outreach:
   window_end: "19:00"
   min_gap_seconds: 90
   max_gap_seconds: 240
+
+# Your name and prices. They replace [ИМЯ] and "лендинг от XX ₸, сайт от YY ₸" in the message texts.
+# START.bat asks for them on first run. Leave empty to keep the placeholders.
+profile:
+  name: ""
+  prices: ""

@@ -56,6 +56,9 @@ Nothing moves forward without a command from you. `promote` is the human gate: o
 | Playwright + a browser | Only for `wa …` autosend | Not in `requirements.txt`. Install it yourself if you use that feature. |
 
 ## Quick start
+**Easiest way.** Double-click **`START.bat`**. On the first run it installs the packages and asks for your name, your prices and an optional 2GIS key. Then it shows a menu: find clients for free, review and approve drafts, write to approved leads, import replies, show the report. You never have to type a command. The manual steps below are for people who prefer them.
+
+Manual way:
 1. Install the packages:
    ```
    pip install -r requirements.txt
@@ -66,7 +69,7 @@ Nothing moves forward without a command from you. `promote` is the human gate: o
    TWOGIS_API_KEY=your_key
    ```
 4. In `config.yaml` set your city (`geo`) and your niches (`search_queries`).
-5. Replace the placeholders `[ИМЯ]` and `XX ₸` with your name and prices (see [Make it yours](#make-it-yours-name-prices-language)).
+5. Put your name and prices into the `profile:` block of `config.yaml` (see [Make it yours](#make-it-yours-name-prices-language)).
 6. Check that everything is visible:
    ```
    python run.py status
@@ -146,11 +149,17 @@ Copy `config.example.yaml` to `config.yaml`. Secrets never go there: they go in 
 The time window and "Sundays skipped" use Almaty time (UTC+5). Change `ALMATY` in `autobot/wa_sender.py` and the window values for your zone.
 
 ## Make it yours (name, prices, language)
-The message texts are in **Russian** and have placeholders. Until you replace them, drafts contain `[ИМЯ]` and `XX ₸`.
+The message texts are in **Russian** and have placeholders. Until you fill the profile, drafts contain `[ИМЯ]` and `XX ₸`.
 
-1. Search the `autobot` folder for `[ИМЯ]` and put your name in. Files: `message_gen.py`, `personal_msg.py`, `wa_texts.py`.
-2. In `autobot/wa_texts.py` set `PRICES` to your real prices.
-3. For another language, rewrite the texts in those three files. Keep them short, polite, with a line that lets the person say no.
+1. Put your name and prices into the `profile:` block of `config.yaml` (`START.bat` asks for them on first run):
+   ```
+   profile:
+     name: "Anna"
+     prices: "лендинг от 150 000 ₸, сайт от 300 000 ₸"
+   ```
+   They replace `[ИМЯ]` and `лендинг от XX ₸, сайт от YY ₸` in every message.
+2. Prices are inserted as written, so write them in the language of your texts.
+3. For another language, rewrite the texts in `message_gen.py`, `personal_msg.py` and `wa_texts.py` (keep the placeholders if you want the profile to fill them). Keep them short, polite, with a line that lets the person say no.
 4. Check the banned-words list `BANNED` in `message_gen.py`. It stops texts that sound pushy ("100% guarantee", "free", "best developer"). Adjust it to your language.
 5. Run `python run.py draft --limit 3` and read the drafts before you send anything.
 
@@ -210,13 +219,13 @@ tests/                 unit tests
 ```
 python -m unittest tests.test_autopilot tests.test_crm_dedup tests.test_wa_outbound
 ```
-45 tests, no browser, no network. All pass on the author's machine at release. The `e2e_*` files in `tests/` are manual scripts for the author's setup, not part of the normal run.
+46 tests, no browser, no network. All pass on the author's machine at release. The `e2e_*` files in `tests/` are manual scripts for the author's setup, not part of the normal run.
 
 ## Troubleshooting
 - **`missing TWOGIS_API_KEY`.** No `.env` file, or it is empty. Or use `harvest`, which needs no key.
 - **It finds companies but no websites or phones.** That is how the free 2GIS key works: it hides contacts. A paid plan returns them. Or use `harvest` and `audit`, which read OpenStreetMap and the sites directly.
 - **Nothing gets sent.** By design. `mode` is `dry_run` and WhatsApp only opens for manual sending.
-- **Messages contain `[ИМЯ]`.** You have not replaced the placeholders yet.
+- **Messages contain `[ИМЯ]`.** The `profile:` block in `config.yaml` is empty.
 - **Error on start.** Check `python --version` (3.10 or newer) and run `pip install -r requirements.txt`.
 - **Email does not go out.** Fill `channels.email_smtp` in `config.yaml`, `SMTP_USER` and `SMTP_PASS` in `.env`, set `mode: live` and `i_authorize_live_sending: true`.
 - **WhatsApp does not open.** `outreach` needs a phone number on the lead. Check `status` for how many leads have one.
@@ -227,7 +236,7 @@ python -m unittest tests.test_autopilot tests.test_crm_dedup tests.test_wa_outbo
 
 **Is this legal?** It depends on your country. Cold messages to strangers can break messenger rules and anti-spam laws. You are responsible. Keep messages short and relevant, and stop at once when someone asks.
 
-**Can I use it outside Kazakhstan?** Yes. Change `geo`, the niches and the texts. The 2GIS key covers some countries; for others use `harvest` (OpenStreetMap).
+**Can I use it outside Kazakhstan?** Partly. The free `harvest` command knows 20 Kazakh cities (list in `autobot/sources_osm.py`, `CITIES`); to add a city, add `"City": (lat, lon, radius_m)` there. The 2GIS search works wherever your key does: change `geo` and the niches. The texts are Russian, rewrite them.
 
 **Where are my leads?** In `leads/leads.csv` and `leads/auto/`. Both are git-ignored.
 

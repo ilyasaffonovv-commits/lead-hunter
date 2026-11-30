@@ -6,6 +6,8 @@ message_gen.lint (<=320 chars, one question at most, no banned phrases).
 """
 from __future__ import annotations
 
+from .profile import filled
+
 from urllib.parse import urlparse
 
 from .message_gen import lint
@@ -24,6 +26,7 @@ def _fixable(issues: list[dict]) -> bool:
     return not any(i["severity"] >= 3 for i in issues) and len(issues) < 3
 
 
+@filled
 def make_personal_message(*, company: str, website: str, status: str, issues: list[dict],
                           seed: int = 0) -> str:
     """issues: dicts with severity/fact (already filtered to message_ok). Raises ValueError if lint fails."""

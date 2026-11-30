@@ -21,3 +21,10 @@ def data_dir() -> Path:
     d = Path(override) if override else FALLBACK
     d.mkdir(parents=True, exist_ok=True)
     return d
+
+
+def describe() -> str:
+    d = data_dir()
+    if os.environ.get("LEAD_DATA_DIR"):
+        return f"{d} (LEAD_DATA_DIR)"
+    return str(d)

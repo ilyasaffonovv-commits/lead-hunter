@@ -1,6 +1,8 @@
 """Short first-message generator. One human sentence + greeting. Rule-linted."""
 from __future__ import annotations
 
+from .profile import filled
+
 import random
 
 # category -> natural noun for the business ("сайт для <X>")
@@ -27,6 +29,7 @@ def _noun_for(category: str) -> str:
     return "вашей компании"
 
 
+@filled
 def make_first_message(*, company_name: str, category: str, website_status: str) -> str:
     noun = _noun_for(category)
     opt = " Если неактуально, просто напишите, не буду беспокоить."
