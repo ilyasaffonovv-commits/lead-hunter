@@ -58,7 +58,7 @@ Nothing moves forward without a command from you. `promote` is the human gate: o
 | Playwright + a browser | Only for `wa …` autosend | Not in `requirements.txt`. Install it yourself if you use that feature. |
 
 ## Quick start
-**Easiest way.** Double-click **`START.bat`**. On the first run it installs the packages and asks for your name, your prices and an optional 2GIS key. Then it opens a window (or a text menu with `START.bat --menu`): find clients for free, review and approve drafts, write to approved leads, import replies, show the report. You never have to type a command. The manual steps below are for people who prefer them.
+**Easiest way.** Double-click **`START.bat`**. On the first run it installs the packages and asks for your name, your prices and an optional 2GIS key. Then it opens a window (or a text menu with `START.bat --menu`): find clients for free, review and approve drafts, write to approved leads, import replies, show the report. You never have to type a command. The manual steps below are for people who prefer them. No Python on the PC? START.bat installs it itself with winget (Windows 10/11).
 
 Manual way:
 1. Install the packages:
