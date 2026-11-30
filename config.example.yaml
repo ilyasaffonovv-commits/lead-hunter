@@ -1,0 +1,93 @@
+# WEBSITE LEAD HUNTER — autonomous worker config
+# Copy to config.yaml and edit. Secrets go in .env (never here).
+
+# dry_run  = find/qualify/enqueue/generate messages, but DO NOT send (writes SIMULATED to CRM)
+# live     = actually send via the configured channel
+mode: dry_run
+
+# Explicit kill-switch. Live sending is refused unless this is exactly true.
+i_authorize_live_sending: false
+
+geo:
+  city: "Almaty"
+  # 2GIS region id for Almaty = 16. Center lon,lat used for radius search.
+  region_id: 16
+  center_lon: 76.905
+  center_lat: 43.238
+  radius_m: 25000
+
+# Categories to cycle through. Worker picks the next one each run.
+search_queries:
+  - "мебель на заказ"
+  - "кухни на заказ"
+  - "натяжные потолки"
+  - "пластиковые окна двери"
+  - "стоматология"
+  - "барбершоп"
+  - "косметология"
+  - "детейлинг"
+  - "автосервис"
+  - "типография"
+  - "металлоконструкции"
+  - "ремонт квартир под ключ"
+  - "торты на заказ"
+  - "доставка цветов"
+  - "клининг"
+  - "ландшафтный дизайн"
+
+qualify:
+  min_rating: 4.3
+  min_reviews: 15
+  # website states that count as "needs a site"
+  lead_website_states: [none, marketplace_only, weak_landing, dead_link, outdated]
+  # reject if the site looks modern/ok
+  reject_if_site_ok: true
+
+limits:
+  max_new_leads_per_run: 20        # discovery cap per cycle
+  max_new_contacts_per_day: 10     # hard cap on first messages / 24h
+  max_sends_per_run: 5
+  min_seconds_between_sends: 90     # AUTOMATED channels only (email/cloud send-queue)
+  pause_seconds: 0                  # ASSISTED WhatsApp outreach: wait (s) after each confirmed
+                                    # send. 0 = go straight to the next lead.
+
+# first contact channel: email | whatsapp | none
+# whatsapp is BLOCKED for cold first-contact by Meta policy (see SETUP.md);
+# the whatsapp channel here is only usable for leads that already replied (24h window).
+first_contact:
+  channel: email
+  # only email leads whose address is a real business address (not a personal gmail guess)
+  require_business_email: true
+
+channels:
+  email_smtp:
+    host: ""            # e.g. smtp.gmail.com   (creds -> .env: SMTP_USER / SMTP_PASS)
+    port: 587
+    use_tls: true
+    from_name: ""       # your real name / business name
+    from_email: ""      # the mailbox you send from
+    reply_to: ""
+    # Required by anti-spam law — your real, verifiable postal address:
+    physical_address: ""
+    unsubscribe_mailto: ""   # e.g. you+unsub@example.com
+  whatsapp_cloud:
+    api_version: "v23.0"
+    phone_number_id: ""      # from Meta -> WhatsApp -> API Setup
+    # WABA-approved template for the FIRST allowed message (only used post-opt-in):
+    template_name: ""
+    template_lang: "ru"
+
+follow_up:
+  enabled: false          # per project rules: no auto follow-up
+  days_after: 4
+  max_per_lead: 0
+
+dashboard_path: "reports/dashboard.md"
+
+# Autopilot for DRAFTS ONLY (harvest -> audit -> personal drafts). Never sends by itself.
+auto_outreach:
+  max_drafts_per_day: 15
+  window_start: "10:00"     # Almaty time (UTC+5); Sundays are skipped
+  window_end: "19:00"
+  min_gap_seconds: 90
+  max_gap_seconds: 240

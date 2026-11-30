@@ -1,0 +1,8 @@
+.env
+config.yaml
+config.yaml.*
+leads/
+inbox/
+reports/
+__pycache__/
+*.pyc
