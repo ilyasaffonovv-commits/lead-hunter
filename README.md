@@ -4,6 +4,8 @@
 
 A command-line tool that finds local businesses without a good website, checks their site, writes a short personal first message, and keeps every lead in a table (CRM) so you never write to the same business twice.
 
+**No git needed:** [download the latest zip](https://github.com/ilyasaffonovv-commits/lead-hunter/releases/latest), unpack, double-click `START.bat` (Windows).
+
 It is a **template**. It has no client data and none of the author's keys. By default it **sends nothing**: everything runs in dry-run mode, and WhatsApp only opens with the text typed in so you press Send yourself.
 
 ## Contents
